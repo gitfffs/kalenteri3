@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joulukalenteri</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url(IMG/weihnachten-winter-landschaft-1696335535wff.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            box-shadow: inset 0px 0px 20px 10px rgba(0,0,0,0.5);
+        }
+
+        .kalenteri {
+            display: grid;
+            grid-template-columns: repeat(6, 6vw);
+            grid-template-rows: repeat(4, 6vw);
+            gap: 10px;
+            background-color: #644d3c;
+            border: 4px solid #856650;
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 4px 4px 8px 0px rgba(0,0,0,0.4), inset 0px 0px 2px 1px rgba(0,0,0,0.1);
+        }
+
+        .luukku {
+            background-color: #2e972e;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: transform 0.3s, background-color 0.3s, color 0.3s;
+            transform-style: preserve-3d;
+            box-shadow: 2px 2px 4px 0px rgba(0,0,0,0.2), inset 1px 1px 2px 0px rgba(0,0,0,0.1);
+            border: 2px solid #5ab75a;
+            user-select: none;
+        }
+
+        .luukku:not(.active):not(.lukittu):hover {
+            box-shadow: 0px 0px 0px 1px white;
+            cursor: pointer;
+        }
+        
+        .red {
+            background-color: #c73535;
+            border: 2px solid #de5c5c;
+        }
+        .gold {
+            background-color: #b38c22;
+            border: 2px solid #d2ad47;
+            color: #f8d166;
+        }
+
+        .currentday {
+            animation: glow 1s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 
+                    0 0 1.25px #fff, 
+                    0 0 2.5px #fff, 
+                    0 0 3.75px #e2c13a, 
+                    0 0 5px #e2c13a, 
+                    0 0 6.25px #e2c13a, 
+                    0 0 7.5px #e2c13a, 
+                    0 0 8.75px #e2c13a;
+            }
+            to {
+                box-shadow: 
+                    0 0 2.5px #fff, 
+                    0 0 5px #fff, 
+                    0 0 7.5px #e2c13a, 
+                    0 0 10px #e2c13a, 
+                    0 0 12.5px #e2c13a, 
+                    0 0 15px #e2c13a, 
+                    0 0 17.5px #e2c13a;
+            }
+        }
+
+        .luukku.active {
+            background-color: #745a46;
+            border: 2px solid #95735a;
+            color: #f3cfb6;
+            text-shadow: none;
+            font-size: 16px;
+            text-align: center;
+            animation: none;
+            padding: 0px 6px;
+            font-weight: 600;
+
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lukittu {
+            opacity: 0.5;
+            filter: grayscale(100%);
+            cursor: not-allowed;
+            background-color: #2e972e;
+            border: 2px solid #5ab75a;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="kalenteri">
+        <div class="luukku red" data-content="Tänä jouluna muista hymyillä!">1</div>
+        <div class="luukku" data-content="Piparit tuoksuvat jo keittiössä.">2</div>
+        <div class="luukku red" data-content="Lahjat eivät ole tärkeintä, yhdessäolo on.">3</div>
+        <div class="luukku" data-content="Joulupukki on matkalla.">4</div>
+        <div class="luukku red" data-content="Hymyile ainakin yhdelle ihmiselle tänään.">5</div>
+        <div class="luukku" data-content="Sytytä kynttilä ja nauti hetkestä.">6</div>
+
+        <div class="luukku" data-content="Joulu on parasta lasten kanssa.">7</div>
+        <div class="luukku red" data-content="Laula joululaulu ja tanssi vähän.">8</div>
+        <div class="luukku" data-content="Muista sanoa kiitos tänään.">9</div>
+        <div class="luukku red" data-content="Lumi tuo taikaa joulun aikaan.">10</div>
+        <div class="luukku" data-content="Tee hyvä teko jollekulle.">11</div>
+        <div class="luukku red" data-content="Pidä huoli, että villasukat pysyvät jalassa!">12</div>
+
+        <div class="luukku red" data-content="Joulukuusi odottaa koristelua.">13</div>
+        <div class="luukku" data-content="Yksi pieni yllätys voi tehdä suuren ilon.">14</div>
+        <div class="luukku red" data-content="Juotko glögiä tänään?">15</div>
+        <div class="luukku" data-content="Kirjoita joulutoiveesi muistiin.">16</div>
+        <div class="luukku red" data-content="Hengitä syvään ja nauti rauhasta.">17</div>
+        <div class="luukku" data-content="Joulutortut maistuvat parhailta tuoreina.">18</div>
+
+        <div class="luukku" data-content="Muista jakaa iloa ystäville.">19</div>
+        <div class="luukku red" data-content="Katsotaan yhdessä jouluelokuva tänään.">20</div>
+        <div class="luukku" data-content="Lumiukko odottaa ulkona rakentajaansa.">21</div>
+        <div class="luukku red" data-content="Pieni lahja voi tuoda suurta iloa.">22</div>
+        <div class="luukku" data-content="Joulun taika löytyy pienistä hetkistä.">23</div>
+        <div class="luukku gold" data-content="Hyvää joulua!">24</div>
+    </div>
+
+    <script>
+        const today = new Date().getDate();
+        const luukut = document.querySelectorAll('.luukku');
+
+        luukut.forEach(luukku => {
+            const luukkuNumero = parseInt(luukku.textContent, 10);
+            const originalContent = luukku.textContent;
+
+            // Merkkaa tämä päivä sitä vastaavaan luukkuun
+            if (luukkuNumero === today) {
+                luukku.classList.add('currentday');
+            }
+
+            // Lukitse tulevat luukut
+            if (luukkuNumero > today) {
+                luukku.classList.add('lukittu');
+
+                // Estä tulevien päivien luukkujen klikkaaminen
+                luukku.addEventListener('click', e => {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                }, true);
+            } else {
+                // Klikkaus avaa luukun (jos se on tämän tai edellisen päivän luukku)
+                luukku.addEventListener('click', function () {
+                    if (this.classList.contains('active')) return;
+                    this.classList.add('active');
+                    this.textContent = this.dataset.content;
+                });
+            }
+        });
+    </script>
+
+    
+</body>
+</html>
